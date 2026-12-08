@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جريدة مدرستنا</title>
+<meta name="description" content="جريدة مدرسية رقمية: يسجّل المشرف مدرسته وينشر الأخبار، ويدخل الطلاب بكود الدعوة لقراءتها من الأحدث إلى الأقدم.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="جريدة مدرستنا">
+<meta property="og:description" content="جريدة مدرسية رقمية لنشر وقراءة أخبار المدرسة.">
+<meta property="og:locale" content="ar_SA">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1F8A4C;--gd:#156a39;--gl:#e4f4ea;--bg:#f3faf5;--line:#cfe8d8;--tx:#16352331;--ink:#163523;--mut:#5d7a69;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Tajawal',Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+background-image:radial-gradient(circle at 90% -10%,#d3efdd 0,transparent 40%),radial-gradient(circle at 5% 100%,#dff3e6 0,transparent 35%)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.in{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.hero{text-align:center;padding:36px 0 26px}
+.logo{width:76px;height:76px;margin:0 auto 16px;border-radius:24px;background:linear-gradient(135deg,var(--g),#37b56d);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px #1f8a4c40;animation:float 4s ease-in-out infinite}
+.logo svg{width:38px;height:38px}
+h1{font-size:clamp(28px,7vw,46px);font-weight:800;line-height:1.3}
+h1 span{color:var(--g)}
+.sub{color:var(--mut);margin-top:8px;font-size:17px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 24px #1f8a4c14;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #1f8a4c22}
+.ic{width:48px;height:48px;border-radius:16px;background:var(--gl);color:var(--g);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:26px;height:26px}
+h2{font-size:21px;font-weight:700;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 6px;font-weight:500}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:#fbfefc;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4px #1f8a4c1f}
+.code-in{text-align:center;letter-spacing:6px;font-weight:800;font-size:22px;text-transform:uppercase;direction:ltr}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;padding:13px 20px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .15s,box-shadow .2s,background .2s;width:100%;margin-top:16px;
+background:linear-gradient(135deg,var(--g),#2da45f);color:#fff;box-shadow:0 6px 16px #1f8a4c40}
+.btn:hover{box-shadow:0 10px 22px #1f8a4c55}
+.btn:active{transform:scale(.96)}
+.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--line);box-shadow:none;width:auto;margin:0}
+.btn.o:hover{background:var(--gl)}
+.btn.d{background:#fff;color:#b3402f;border:1.5px solid #f0d3cd;box-shadow:none;width:auto;margin:0;padding:8px 14px;font-size:14px}
+.btn.d:hover{background:#fdf1ef}
+.err{color:#b3402f;background:#fdf1ef;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:500;animation:up .3s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 22px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 6px 18px #1f8a4c12}
+.top h1{font-size:clamp(20px,5vw,28px)}
+.top small{color:var(--mut);display:block;font-size:14px;margin-top:2px}
+.invite{text-align:center;background:linear-gradient(135deg,#1F8A4C,#35b06a);color:#fff;border:0;margin-bottom:18px}
+.invite p{opacity:.9;font-size:15px}
+.big{font-size:clamp(38px,11vw,58px);font-weight:800;letter-spacing:10px;direction:ltr;margin:8px 0 14px;text-shadow:0 2px 10px #0003}
+.invite .btn.o{color:var(--gd)}
+.sec{font-size:20px;font-weight:800;margin:26px 4px 12px;display:flex;gap:8px;align-items:center}
+.sec svg{color:var(--g)}
+.news{display:grid;gap:14px}
+.nc{background:#fff;border:1.5px solid var(--line);border-right:6px solid var(--g);border-radius:20px;padding:20px;box-shadow:0 6px 18px #1f8a4c10;animation:up .5s both;transition:transform .2s}
+.nc:hover{transform:translateX(-4px)}
+.nc h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.date{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--g);background:var(--gl);padding:4px 11px;border-radius:99px;font-weight:500}
+.nc p{margin-top:12px;line-height:1.9;white-space:pre-wrap;color:#2c4a39}
+.nc .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.empty{text-align:center;padding:44px 16px;color:var(--mut);background:#fff;border:2px dashed var(--line);border-radius:22px;font-size:18px}
+.empty svg{width:46px;height:46px;color:var(--g);display:block;margin:0 auto 10px;opacity:.7}
+.modal{position:fixed;inset:0;background:#0d2a1a66;backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;z-index:9;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.mb{background:#fff;border-radius:24px;padding:26px;max-width:380px;width:100%;text-align:center;animation:up .3s}
+.mb .row2{display:flex;gap:10px;margin-top:18px}
+.mb .btn{margin:0;flex:1}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-weight:500;z-index:10;animation:up .3s}
+.hide{display:none!important}
+.cta{max-width:340px;margin:10px auto 0;font-size:20px;padding:17px 24px;border-radius:18px}
+.opts{display:grid;gap:16px;grid-template-columns:1fr;max-width:860px;margin:0 auto}
+@media(min-width:720px){.opts{grid-template-columns:1fr 1fr 1fr}}
+#sn,#sv,#an,#nt{text-align:center;font-weight:700}
+.wrap.mid{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding-bottom:40px}
+.wrap.mid .grid{width:100%;grid-template-columns:1fr}
+.grid .card{text-align:center}
+.grid .card .ic{margin:0 auto 12px}
+.grid .card label{text-align:center}
+.wrap{text-align:center}
+label,input,textarea{text-align:center}
+.top{flex-direction:column;text-align:center}
+.sec{justify-content:center}
+.nc{border-right-width:1.5px;border-top:6px solid var(--g);text-align:center}
+.nc .row{flex-direction:column;align-items:center;gap:12px}
+.nc p{text-align:center}
+.card h2,.card h3{text-align:center}
+.roles h3{justify-content:center}
+.roles li{justify-content:center;text-align:center}
+summary{justify-content:center;text-align:center}
+summary::after{margin-inline-start:6px}
+details p{text-align:center}
+.mb{text-align:center}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+@media(min-width:720px){.info{grid-template-columns:repeat(4,1fr)}}
+.info div{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 6px;box-shadow:0 6px 16px #1f8a4c10}
+.info b{display:block;font-size:clamp(20px,5vw,26px);font-weight:800;color:var(--g)}
+.info span{font-size:13px;color:var(--mut)}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--gl);color:var(--gd);padding:5px 12px;border-radius:99px;font-weight:500;margin:4px;font-size:14px}
+.opt{font:inherit;color:inherit;text-align:center;cursor:pointer;padding:30px 20px;transition:transform .2s,box-shadow .25s,border-color .2s}
+.opt:hover{border-color:var(--g)}
+.opt:active{transform:scale(.96)}
+.opt .ic{margin:0 auto 14px;width:64px;height:64px;border-radius:20px}
+.opt .ic svg{width:32px;height:32px}
+.opt b{display:block;font-size:20px;margin-bottom:6px}
+.opt span{color:var(--mut);font-size:15px}
+.back{margin:0 0 14px!important}
+.wrap{position:relative;z-index:1}
+html,body{height:auto;min-height:100%;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}
+.hs{font-size:clamp(22px,5.5vw,30px);font-weight:800;text-align:center;margin:54px 0 18px}
+.hs span{color:var(--g)}
+.steps{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;padding-top:38px!important;text-align:center}
+.step .n{position:absolute;top:-18px;right:50%;transform:translateX(50%);width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g),#37b56d);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;box-shadow:0 6px 14px #1f8a4c40}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{color:var(--mut);line-height:1.8;font-size:15px}
+.feats{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:720px){.feats{grid-template-columns:repeat(4,1fr)}}
+.feats .card{padding:18px 12px;text-align:center}
+.feats .ic{margin:0 auto 8px}
+.feats b{display:block;font-size:16px;margin-bottom:4px}
+.feats span{font-size:13px;color:var(--mut);line-height:1.7;display:block}
+details{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:10px;transition:box-shadow .2s}
+details[open]{box-shadow:0 8px 20px #1f8a4c1a;border-color:var(--g)}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--g);font-size:24px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:#2c4a39;line-height:1.9}
+.foot{text-align:center;margin:50px 0 10px;color:var(--mut);font-size:14px;padding-top:20px;border-top:1.5px dashed var(--line)}
+.foot b{color:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px}
+.stats div{background:linear-gradient(135deg,#1F8A4C,#35b06a);color:#fff;border-radius:20px;padding:18px 8px;text-align:center;box-shadow:0 8px 20px #1f8a4c30}
+.stats b{display:block;font-size:clamp(26px,7vw,38px);font-weight:800}
+.stats span{font-size:13px;opacity:.92}
+.cats{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:720px){.cats{grid-template-columns:repeat(3,1fr)}}
+.cats .card{padding:18px;text-align:center}
+.cats .ic{margin:0 auto 8px}
+.cats b{display:block;font-size:17px;margin-bottom:4px}
+.cats span{font-size:14px;color:var(--mut);line-height:1.7;display:block}
+.roles{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.roles{grid-template-columns:1fr 1fr}}
+.roles h3{font-size:20px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.roles h3 svg{color:var(--g)}
+.roles ul{list-style:none;padding:0}
+.roles li{padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.7;display:flex;gap:8px}
+.roles li:last-child{border:0}
+.roles li::before{content:'✓';color:#fff;background:var(--g);width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;margin-top:2px}
+.lt{position:fixed;pointer-events:none;font-weight:800;color:#1F8A4C;opacity:.08;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-40px) rotate(14deg)}}
+.bl{position:fixed;pointer-events:none;font-weight:800;color:#1F8A4C;z-index:20;animation:burst .9s ease-out forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(var(--r))}}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(.88)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop{animation:pop .45s ease!important;animation-delay:0s!important}
+.txtlink{display:block;margin:6px auto 0;background:none;border:0;font:inherit;font-weight:800;font-size:clamp(28px,8vw,40px);color:var(--g);cursor:pointer;padding:6px 14px;position:relative}
+.txtlink::after{content:'';position:absolute;right:14px;left:14px;bottom:0;height:4px;border-radius:4px;background:linear-gradient(90deg,#37b56d,var(--g));transform-origin:right;animation:ul 2.4s ease-in-out infinite}
+@keyframes ul{0%,100%{transform:scaleX(.35)}50%{transform:scaleX(1)}}
+.about{display:grid;gap:14px;margin-top:34px;grid-template-columns:1fr}
+@media(min-width:720px){.about{grid-template-columns:repeat(3,1fr)}}
+.about .card{padding:20px;text-align:center}
+.about .ic{margin:0 auto 10px}
+.about h3{font-size:18px;margin-bottom:6px}
+.about p{color:var(--mut);line-height:1.8;font-size:15px}
+.motto{text-align:center;margin:30px 8px 0;font-size:clamp(20px,5vw,26px);font-weight:700;color:var(--gd);line-height:1.8}
+.motto small{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const I={
+ news:'<svg viewBox="0 0 24 24"><path d="M4 5h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M19 9h2v9a3 3 0 0 1-3 3M8 9h7M8 13h7M8 17h4"/></svg>',
+ school:'<svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v10h14V10M10 20v-5h4v5"/></svg>',
+ user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+ copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+ out:'<svg viewBox="0 0 24 24"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>',
+ send:'<svg viewBox="0 0 24 24"><path d="m22 2-11 11M22 2l-7 20-4-9-9-4z"/></svg>',
+ trash:'<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg>',
+ key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
+const app=document.getElementById('app');
+let sess=null,unsub=null;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function toast(m){const t=el('div','toast');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function genCode(){const c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';let s='';const a=new Uint32Array(6);crypto.getRandomValues(a);a.forEach(n=>s+=c[n%36]);return s}
+
+/* طبقة التخزين: قاعدة بيانات Supabase عبر دوال آمنة (RPC) */
+const SB='https://opbqnbbdamkxfhgwiuet.supabase.co/rest/v1/rpc/';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wYnFuYmJkYW1reGZoZ3dpdWV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTI4MTAsImV4cCI6MjExMjIyODgxMH0.pR_tgO9f6dYg76mw5E9YrVb_1xgi_0LjgyiPQPBHnB8';
+async function rpc(fn,args){
+  const r=await fetch(SB+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args||{})});
+  if(!r.ok)throw new Error('rpc '+fn+' '+r.status);
+  const t=await r.text();return t?JSON.parse(t):null}
+let refreshNow=null;
+const store={
+ getSchool:c=>rpc('paper_school',{p_code:c}),
+ adminSchool:ac=>rpc('paper_admin_school',{p_admin_code:ac}),
+ register:(n,v)=>rpc('paper_register',{p_name:n,p_supervisor:v}),
+ joinAdmin:(ac,nm)=>rpc('paper_admin_join',{p_admin_code:ac,p_name:nm}),
+ async addNews(code,d){await rpc('paper_news_add',{p_admin_code:sess.admin_code,p_title:d.title,p_body:d.body,p_by:d.by||''});refreshNow&&refreshNow()},
+ async delNews(id){await rpc('paper_news_delete',{p_admin_code:sess.admin_code,p_id:id});refreshNow&&refreshNow()},
+ watch(code,cb){
+  let dead=false;
+  const run=async()=>{try{const l=await rpc('paper_news_list',{p_code:code});if(!dead)cb(l||[])}catch(e){}};
+  refreshNow=run;run();const t=setInterval(run,20000);
+  return()=>{dead=true;clearInterval(t);if(refreshNow===run)refreshNow=null}}
+};
+
+function home(){
+  if(unsub){unsub();unsub=null}
+  app.className='wrap';
+  app.innerHTML='';
+  const h=el('div','hero in',`<div class="logo">${I.news}</div><h1>أخبار <span>مدرستنا</span> في مكان واحد</h1><p class="sub">جريدة مدرسية رقمية يديرها المشرف ويقرأها الطلاب</p>`);
+  const b=el('button','txtlink in','تسجيل ‹');
+  b.style.animationDelay='.2s';b.onclick=choose;
+  const ab=el('div','about');
+  [[I.news,'أخبار أولاً بأول','نتابع فعاليات المدرسة وإعلاناتها وإنجازات طلابها ونجمعها لك في جريدة واحدة.'],
+   [I.shield,'بكود خاص بمدرستك','كل مدرسة لها كود دعوة فريد، فلا يقرأ جريدتها إلا طلابها.'],
+   [I.school,'مدرستنا بيتنا الثاني','مكان نتعلّم فيه ونبدع ونفتخر بكل خبر جميل يخص مدرستنا.']].forEach((x,i)=>{
+    const c=el('div','card in',`<div class="ic">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p>`);
+    c.style.animationDelay=(.3+i*.12)+'s';ab.append(c)});
+  const m=el('div','motto in','«بالحرف نكتب، وبالخبر نتواصل»<small>جريدة المدرسة · أخبار المدرسة</small>');
+  m.style.animationDelay='.7s';
+  const sec=(t,cls,items,fn)=>{const w=el('div');w.append(el('h2','hs in',t));const g=el('div',cls);items.forEach((x,i)=>{const c=fn(x,i);c.style.animationDelay=(i*.1)+'s';g.append(c)});w.append(g);return w};
+  const how=sec('كيف تعمل <span>الجريدة؟</span>','steps',[
+    ['سجّل مدرستك','يدخل المشرف اسم المدرسة واسمه، فيصدر الموقع كود دعوة خاصاً من 6 خانات.'],
+    ['شارك الكود','يعطي المشرف الكود للطلاب في الصف أو في مجموعة المدرسة.'],
+    ['انشر واقرأ','المشرف ينشر الأخبار، والطلاب يدخلون بالكود ويقرؤونها مرتبة من الأحدث.']],
+    (x,i)=>el('div','card step in',`<div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p>`));
+  const feat=sec('لماذا <span>جريدتنا؟</span>','feats',[
+    [I.send,'نشر سريع','خبر جديد بضغطة زر'],
+    [I.shield,'للقراءة فقط','الطالب يقرأ ولا يعدّل'],
+    [I.trash,'حذف آمن','تأكيد قبل أي حذف'],
+    [I.user,'مناسب للجوال','يعمل بسلاسة على كل الشاشات']],
+    x=>el('div','card in',`<div class="ic">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span>`));
+  const faq=el('div');faq.append(el('h2','hs in','أسئلة <span>شائعة</span>'));
+  [['من يستطيع نشر الأخبار؟','المشرفون فقط: من سجّل المدرسة ومن انضم بكود المشرفين. الطلاب يقرؤون الأخبار ولا تظهر لهم أزرار النشر أو الحذف.'],
+   ['أين أجد كود الدعوة؟','يظهر الكود بخط كبير في أعلى لوحة المشرف مع زر لنسخه ومشاركته.'],
+   ['ماذا يحدث إذا أدخلت كوداً خاطئاً؟','تظهر رسالة «الكود غير صحيح»، تأكد من الكود وأعد المحاولة.']]
+   .forEach(q=>{faq.append(el('details','in','<summary>'+q[0]+'</summary><p>'+q[1]+'</p>'))});
+  const ft=el('div','foot','جريدة <b>مدرستنا</b> · صُنعت بحب للمدرسة وطلابها');
+  const st=el('div','stats in','<div><b>3</b><span>خطوات للبداية</span></div><div><b>6</b><span>خانات في الكود</span></div><div><b>+1</b><span>أكثر من مشرف ينشرون</span></div>');
+  const cat=sec('ماذا تجد في <span>الجريدة؟</span>','cats',[
+    [I.news,'أخبار الفعاليات','الحفلات والمسابقات والرحلات والأيام المدرسية.'],
+    [I.cal,'إعلانات ومواعيد','الاختبارات والإجازات والتغييرات في الجدول.'],
+    [I.shield,'إنجازات وتكريم','المتميّزون والفائزون من طلاب المدرسة.'],
+    [I.school,'أنشطة ومبادرات','النوادي والإذاعة والمسرح والرياضة.'],
+    [I.user,'رسائل الإدارة','تنبيهات وتوجيهات من المشرف للطلاب.'],
+    [I.key,'أخبار جديدة أولاً','الأحدث دائماً في أعلى الصفحة.']],
+    x=>el('div','card in',`<div class="ic">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span>`));
+  const rl=el('div');rl.append(el('h2','hs in','ماذا تفعل <span>أنت؟</span>'));
+  const rg=el('div','roles');
+  rg.append(el('div','card in',`<h3>${I.school} للمشرف</h3><ul><li>تسجّل مدرستك باسم المدرسة واسمك</li><li>تحصل على كود دعوة تنسخه بضغطة واحدة</li><li>تنشر الأخبار بعنوان ونص</li><li>تحذف أي خبر بعد التأكيد</li></ul>`));
+  const r2=el('div','card in',`<h3>${I.user} للطالب</h3><ul><li>تدخل بكود الدعوة الذي يعطيك إياه المشرف</li><li>تقرأ الأخبار من الأحدث إلى الأقدم</li><li>تشاهد تاريخ كل خبر</li><li>تخرج متى ما أردت بزر «خروج»</li></ul>`);
+  r2.style.animationDelay='.12s';rg.append(r2);rl.append(rg);
+  [['هل يقدر أكثر من مدرسة استخدام الموقع؟','نعم، كل مدرسة تتسجل بكود مستقل وأخبارها منفصلة عن باقي المدارس.'],
+   ['هل أستطيع حذف خبر نشرته خطأً؟','نعم، من لوحة المشرف بزر «حذف» على الخبر، مع رسالة تأكيد قبل الحذف.'],
+   ['كيف تترتب الأخبار؟','دائماً الأحدث أولاً، ويظهر تاريخ النشر على كل بطاقة خبر.']]
+   .forEach(q=>{faq.append(el('details','in','<summary>'+q[0]+'</summary><p>'+q[1]+'</p>'))});
+  const tips=sec('نصائح لخبر <span>ناجح</span>','feats',[
+    [I.news,'عنوان واضح','سطر واحد يلخّص الخبر'],
+    [I.cal,'اذكر الموعد','اليوم والوقت والمكان'],
+    [I.send,'اختصر','أهم ما في الخبر في أول سطرين'],
+    [I.shield,'راجع قبل النشر','تأكد من الأسماء والتواريخ']],
+    x=>el('div','card in',`<div class="ic">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span>`));
+  app.append(h,b,ab,m,st,how,cat,rl,feat,tips,faq,ft);
+}
+function choose(){
+  app.className='wrap';
+  app.innerHTML='';
+  const h=el('div','hero in',`<div class="logo">${I.user}</div><h1>اختر نوع <span>التسجيل</span></h1><p class="sub">سجّل مدرسة جديدة، أو انضم كمشرف مع مشرفين آخرين، أو كطالب</p>`);
+  const back=el('button','btn o back in',I.out+' رجوع');back.onclick=home;
+  const g=el('div','opts');
+  const a=el('button','card opt in',`<div class="ic">${I.school}</div><b>تسجيل مدرسة</b><span>للمشرف: أنشئ جريدة مدرستك واحصل على كود الدعوة</span>`);
+  const s=el('button','card opt in',`<div class="ic">${I.user}</div><b>تسجيل طالب</b><span>أدخل كود الدعوة واقرأ أخبار مدرستك</span>`);
+  const t=el('button','card opt in',`<div class="ic">${I.shield}</div><b>انضمام كمشرف</b><span>انضم لمدرسة مسجّلة بكود المشرفين وانشر الأخبار</span>`);
+  t.style.animationDelay='.12s';s.style.animationDelay='.24s';
+  a.onclick=()=>form('school');t.onclick=()=>form('admin');s.onclick=()=>form('student');
+  a.style.borderColor='var(--g)';a.style.boxShadow='0 12px 30px #1f8a4c33';
+  g.append(t,a,s);app.append(back,h,g);
+}
+function form(mode){
+  if(unsub){unsub();unsub=null}
+  app.className='wrap mid';
+  app.innerHTML='';
+  const h=el('div','hero in',`<div class="logo">${I.news}</div><h1>أخبار <span>مدرستنا</span> في مكان واحد</h1><p class="sub">جريدة مدرسية رقمية يديرها المشرف ويقرأها الطلاب</p>`);
+  const g=el('div','grid');
+  const a=el('div','card in',`<div class="ic">${I.school}</div><h2>تسجيل مدرسة جديدة</h2>
+   <label>اسم المدرسة</label><input id="sn" placeholder="مثال: مدرسة النور" maxlength="60">
+   <label>اسم المشرف</label><input id="sv" placeholder="مثال: أ. أحمد" maxlength="40">
+   <div class="err hide" id="e1"></div>
+   <button class="btn" id="reg">${I.plus} تسجيل المدرسة</button>`);
+  a.style.animationDelay='.1s';
+  const b=el('div','card in',`<div class="ic">${I.key}</div><h2>الانضمام كطالب</h2>
+   <label>كود الدعوة</label><input id="cd" class="code-in" placeholder="······" maxlength="6" autocomplete="off">
+   <div class="err hide" id="e2"></div>
+   <button class="btn" id="join">${I.user} دخول</button>`);
+  b.style.animationDelay='.2s';
+  const c=el('div','card in',`<div class="ic">${I.shield}</div><h2>الانضمام كمشرف</h2>
+   <label>كود المشرفين</label><input id="ac" class="code-in" placeholder="······" maxlength="6" autocomplete="off">
+   <label>اسمك</label><input id="an" placeholder="مثال: أ. سارة" maxlength="40">
+   <div class="err hide" id="e4"></div>
+   <button class="btn" id="jadm">${I.shield} دخول كمشرف</button>`);
+  g.style.maxWidth='460px';g.style.margin='0 auto';
+  const back=el('button','btn o back in',I.out+' رجوع');back.onclick=choose;
+  g.append(mode==='school'?a:mode==='admin'?c:b);back.style.alignSelf='center';back.style.marginBottom='18px';app.append(back,g);
+  const showErr=(id,m)=>{const e=document.getElementById(id);e.textContent=m;e.classList.remove('hide')};
+  (document.getElementById('reg')||{}).onclick=async()=>{
+    const n=document.getElementById('sn').value.trim(),v=document.getElementById('sv').value.trim();
+    if(!n||!v)return showErr('e1','فضلاً أدخل اسم المدرسة واسم المشرف');
+    try{
+      const r=await store.register(n,v);
+      sess={code:r.code,role:'admin',name:v,adminCode:r.admin_code};LS.set('sess',sess);school();
+    }catch(e){showErr('e1','تعذّر التسجيل، حاول مرة أخرى')}};
+  (document.getElementById('jadm')||{}).onclick=async()=>{
+    const c=document.getElementById('ac').value.trim().toUpperCase(),nm=document.getElementById('an').value.trim();
+    if(!nm)return showErr('e4','فضلاً أدخل اسمك');
+    try{
+      const s=c.length===6?await store.joinAdmin(c,nm):null;
+      if(!s)return showErr('e4','كود المشرفين غير صحيح');
+      sess={code:s.code,role:'admin',name:nm,adminCode:c};LS.set('sess',sess);school();
+    }catch(e){showErr('e4','كود المشرفين غير صحيح')}};
+  (document.getElementById('join')||{}).onclick=async()=>{
+    const c=document.getElementById('cd').value.trim().toUpperCase();
+    try{
+      const s=c.length===6?await store.getSchool(c):null;
+      if(!s)return showErr('e2','الكود غير صحيح');
+      sess={code:c,role:'student'};LS.set('sess',sess);school();
+    }catch(e){showErr('e2','الكود غير صحيح')}};
+}
+
+async function school(){
+  if(unsub){unsub();unsub=null}
+  app.className='wrap';
+  if(sess.role==='admin'&&!sess.admin_code){sess=null;LS.set('sess',null);return home()}
+  let s;
+  try{s=sess.role==='admin'?await store.adminSchool(sess.admin_code):await store.getSchool(sess.code)}
+  catch(e){toast('تعذّر الاتصال، حاول مرة أخرى');return home()}
+  if(!s){sess=null;LS.set('sess',null);return home()}
+  const admin=sess.role==='admin';
+  app.innerHTML='';
+  const top=el('div','top in');
+  top.innerHTML=`<div><h1></h1><small></small></div>`;
+  top.querySelector('h1').textContent=s.name;
+  top.querySelector('small').textContent=admin?'لوحة المشرف: '+(sess.name||s.supervisor):'مرحباً بك في جريدة المدرسة';
+  const out=el('button','btn o',I.out+' خروج');
+  out.onclick=()=>{sess=null;LS.set('sess',null);home()};
+  top.append(out);app.append(top);
+
+  if(admin){
+    const inv=el('div','card invite in',`<p>${I.key} كود دعوة الطلاب</p><div class="big"></div>`);
+    inv.querySelector('.big').textContent=sess.code;
+    const cp=el('button','btn o',I.copy+' نسخ الكود');
+    cp.onclick=async()=>{try{await navigator.clipboard.writeText(sess.code);toast('تم نسخ الكود ✓')}catch(e){toast('الكود: '+sess.code)}};
+    inv.append(cp);app.append(inv);
+    if(s.admin_code){
+      const iv2=el('div','card in',`<p style="color:var(--mut);text-align:center">${I.shield} كود انضمام المشرفين (شاركه مع المشرفين فقط)</p><div class="big" style="color:var(--g);text-shadow:none;text-align:center"></div><div style="text-align:center" class="sl"></div>`);
+      iv2.querySelector('.big').textContent=s.admin_code;
+      const cp2=el('button','btn o',I.copy+' نسخ كود المشرفين');cp2.style.display='flex';cp2.style.margin='0 auto 14px';
+      cp2.onclick=async()=>{try{await navigator.clipboard.writeText(s.admin_code);toast('تم نسخ كود المشرفين ✓')}catch(e){toast('الكود: '+s.admin_code)}};
+      iv2.insertBefore(cp2,iv2.querySelector('.sl'));
+      (s.supervisors||[s.supervisor]).forEach(nm=>{const ch=el('span','chip',I.user+'<b></b>');ch.querySelector('b').textContent=nm;iv2.querySelector('.sl').append(ch)});
+      app.append(iv2);
+    }
+    const f=el('div','card in',`<div class="ic">${I.send}</div><h2>نشر خبر جديد</h2>
+     <label>عنوان الخبر</label><input id="nt" maxlength="100" placeholder="عنوان الخبر">
+     <label>نص الخبر</label><textarea id="nb" placeholder="اكتب تفاصيل الخبر هنا…"></textarea>
+     <div class="err hide" id="e3">أدخل العنوان ونص الخبر</div>
+     <button class="btn" id="pub">${I.send} نشر الخبر</button>`);
+    f.style.animationDelay='.1s';app.append(f);
+    f.querySelector('#pub').onclick=async()=>{
+      const t=f.querySelector('#nt').value.trim(),b=f.querySelector('#nb').value.trim();
+      if(!t||!b)return f.querySelector('#e3').classList.remove('hide');
+      f.querySelector('#e3').classList.add('hide');
+      try{await store.addNews(sess.code,{title:t,body:b,ts:Date.now(),by:sess.name||s.supervisor});f.querySelector('#nt').value='';f.querySelector('#nb').value='';toast('تم نشر الخبر ✓')}
+      catch(e){toast('تعذّر النشر')}};
+  }
+  const sup=(s.supervisors||[s.supervisor]).length;
+  app.append(el('div','info in',`<div><b id="ic1">0</b><span>خبر منشور</span></div><div><b>${sup}</b><span>${sup>1?'مشرفون':'مشرف'}</span></div><div><b>${new Date(s.created||Date.now()).toLocaleDateString('ar-SA',{month:'short',day:'numeric'})}</b><span>تاريخ تسجيل المدرسة</span></div><div><b id="ic2">—</b><span>آخر خبر</span></div>`));
+  app.append(el('div','sec in',I.news+' آخر الأخبار'));
+  const list=el('div','news');app.append(list);
+  unsub=store.watch(sess.code,items=>{
+    items.sort((a,b)=>b.ts-a.ts);list.innerHTML='';
+    const i1=document.getElementById('ic1'),i2=document.getElementById('ic2');
+    if(i1)i1.textContent=items.length;
+    if(i2)i2.textContent=items.length?new Date(items[0].ts).toLocaleDateString('ar-SA',{month:'short',day:'numeric'}):'—';
+    if(!items.length){list.append(el('div','empty',I.news+'لا توجد أخبار بعد'));return}
+    items.forEach((n,i)=>{
+      const c=el('div','nc');c.style.animationDelay=Math.min(i*.07,.5)+'s';
+      c.innerHTML=`<div class="row"><div><h3></h3><span class="date">${I.cal}<b></b></span></div></div><p></p>`;
+      c.querySelector('h3').textContent=n.title;
+      c.querySelector('b').textContent=new Date(n.ts).toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
+      c.querySelector('p').textContent=n.body;
+      if(n.by){const au=el('span','date',I.user+'<b></b>');au.style.marginInlineStart='6px';au.querySelector('b').textContent=n.by;c.querySelector('.date').after(au)}
+      if(admin){const d=el('button','btn d',I.trash+' حذف');d.onclick=()=>confirmDel(n.id);c.querySelector('.row').append(d)}
+      list.append(c)})});
+}
+function confirmDel(id){
+  const m=el('div','modal',`<div class="mb"><div class="ic" style="margin:0 auto 12px;background:#fdf1ef;color:#b3402f">${I.trash}</div><h2>حذف الخبر؟</h2><p style="color:#5d7a69">لا يمكن التراجع عن الحذف بعد تأكيده.</p><div class="row2"><button class="btn d" id="y" style="flex:1;padding:13px">نعم، احذف</button><button class="btn o" id="n" style="flex:1">إلغاء</button></div></div>`);
+  document.body.append(m);
+  m.querySelector('#n').onclick=()=>m.remove();
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  m.querySelector('#y').onclick=async()=>{m.remove();try{await store.delNews(id);toast('تم حذف الخبر')}catch(e){toast('تعذّر الحذف')}};
+}
+
+const AR='أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+(function(){
+  const w=el('div');w.setAttribute('aria-hidden','true');
+  for(let i=0;i<20;i++){const s=el('span','lt',AR[(i*3)%AR.length]);
+    s.style.cssText=`top:${(i*37)%95}%;left:${(i*53)%95}%;font-size:${44+(i*29)%90}px;animation-duration:${10+(i*7)%9}s;animation-delay:-${(i*3)%10}s`;w.append(s)}
+  document.body.prepend(w);
+})();
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  let x=e.clientX,y=e.clientY;
+  if(!x&&!y){const r=b.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+  for(let i=0;i<9;i++){const s=el('span','bl',AR[Math.floor(Math.random()*AR.length)]);
+    const a=Math.random()*6.28,d=50+Math.random()*70;
+    s.style.cssText=`left:${x}px;top:${y}px;font-size:${18+Math.random()*16}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-30}px;--r:${(Math.random()-.5)*140}deg`;
+    document.body.append(s);setTimeout(()=>s.remove(),950)}
+},true);
+(async()=>{
+  sess=LS.get('sess');
+  if(sess)school();else home();
+})();
+</script>
+</body>
+</html>
